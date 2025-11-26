@@ -1,0 +1,60 @@
+
+MIGRATE
+//download it
+curl -L https://github.com/golang-migrate/migrate/releases/download/v4.17.0/migrate.linux-amd64.tar.gz | tar xvz
+
+//copy it to go path bin
+cp -r migrate $GOPATH/bin/migrate
+
+//if migrate command does not work
+//add the folliwng lines to ~./bashrc
+export GOPATH=$HOME/go
+export PATH=$PATH:$GOPATH/bin
+
+//creating the init down and up files
+ migrate create -ext=sql -dir=db/migrations -seq init
+
+ init up:
+ - add all sql commands to be executed
+
+ init down:
+ - all all sql commands to be executed to revert what was done in the up file
+
+//create docker compose file and execute it:
+ docker compose -f docker-compose.postgres.yaml up -d
+
+ //execute up file
+ //mysql
+ migrate -path=db/migrations -database "mysql://root:root@tcp(localhost:3306)/stockdb" -verbose up
+//postgres
+migrate -path=db/migrations -database "postgres://myuser:mypassword@localhost:5432/stockdb?sslmode=disable" -verbose up
+
+
+ //exec mysql bash:
+ docker-compose exec -it mysql bash
+ mysql -uroot -p courses
+
+//postgres
+ docker-compose exec -it postgres_db bash
+ psql -h localhost -U myuser -d mydatabase
+
+//execute down file to revert what was done in the up file
+ migrate -path=sql/migrations -database "mysql://root:root@tcp(localhost:3306)/courses" -verbose down
+
+SQLC
+//instal SQLC
+go install github.com/sqlc-dev/sqlc/cmd/sqlc@latest
+
+create sqlc.yaml file
+
+create and edit file query.sql and write the queries you want to use
+
+sqlc generate
+
+
+GRPC 
+Crie as definições .proto
+
+//to generate the proto files:
+protoc --go_out=. --go-grpc_out=. proto/*.proto
+

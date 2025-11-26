@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package stock;
+
+option go_package = "shared/proto/stock;stock";
+
+import "google/protobuf/timestamp.proto";
+
+service StockService {
+    rpc CreateStock(StockRequest) returns (StockResponse);
+    rpc GetStockById(GetStockByIdRequest) returns (StockResponse);
+    rpc UpdateStock(StockRequest) returns (StockResponse);
+}
+
+message StockRequest{
+    int64 id = 1;
+    string name = 2;
+}
+message StockResponse{
+    int64 id = 1;
+    string name = 2;
+    google.protobuf.Timestamp created_at = 3;
+    google.protobuf.Timestamp updated_at = 4;
+}
+
+message GetStockByIdRequest{
+    int64 id = 1;
+}

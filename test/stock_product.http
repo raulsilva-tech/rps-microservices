@@ -1,0 +1,21 @@
+POST http://localhost:8081/stock_products HTTP/1.1
+Content-Type: application/json
+
+{
+    "product_id": 2,
+    "stock_id":1,
+    "balance": 1
+}
+
+###
+PUT http://localhost:8081/stock_products HTTP/1.1
+Content-Type: application/json
+
+{
+    "product_id": 1,
+    "stock_id":1,
+    "balance": 3.4
+}
+###
+GET http://localhost:8081/stock_products/1/2 HTTP/1.1
+###

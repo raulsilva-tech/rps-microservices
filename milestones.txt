@@ -1,0 +1,18 @@
+
+GATEWAY:
+- webserver
+    - product handler (F)
+    - stock handler (F)
+    - stock product handler (F)
+- grpcClient -> STOCK MICROSERVICE (F)
+- rabbitMQ client -> HOSP INTEGRATOR MICROSERVICE
+
+STOCK:
+- grpcServer:
+    - productService (F)
+    - stockService (F)
+    - stockProductService (F)
+
+HOSP-INTEGRATOR
+- rabbitMQ
+

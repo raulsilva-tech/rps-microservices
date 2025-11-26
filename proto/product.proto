@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package product;
+
+option go_package = "shared/proto/product;product";
+
+import "google/protobuf/timestamp.proto";
+
+service ProductService {
+    rpc CreateProduct(ProductRequest) returns (ProductResponse);
+    rpc GetProductById(GetProductByIdRequest) returns (ProductResponse);
+    rpc UpdateProduct(ProductRequest) returns (ProductResponse);
+}
+
+message ProductRequest{
+    int64 id = 1;
+    string name = 2;
+}
+message ProductResponse{
+    int64 id = 1;
+    string name = 2;
+    google.protobuf.Timestamp created_at = 3;
+    google.protobuf.Timestamp updated_at = 4;
+}
+
+message GetProductByIdRequest{
+    int64 id = 1;
+}

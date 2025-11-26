@@ -1,0 +1,18 @@
+POST http://localhost:8081/stocks HTTP/1.1
+Content-Type: application/json
+
+{
+    "name": "UTI"
+}
+
+###
+PUT http://localhost:8081/stocks HTTP/1.1
+Content-Type: application/json
+
+{
+    "id": 1,
+    "name": "Emergency"
+}
+###
+GET http://localhost:8081/stocks/2 HTTP/1.1
+###

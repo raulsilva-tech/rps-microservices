@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package stock_product;
+
+option go_package = "shared/proto/stock_product;stock_product";
+
+import "google/protobuf/timestamp.proto";
+
+service StockProductService {
+    rpc CreateStockProduct(StockProductRequest) returns (StockProductResponse);
+    rpc GetStockProductById(GetStockProductByIdRequest) returns (StockProductResponse);
+    rpc UpdateStockProduct(StockProductRequest) returns (StockProductResponse);
+}
+
+message StockProductRequest{
+    int64 productID = 1;
+    int64 stockID = 2;
+    double balance =  3;
+}
+message StockProductResponse{
+    int64 productID = 1;
+    int64 stockID = 2;
+    double balance =  3;
+    google.protobuf.Timestamp created_at = 4;
+    google.protobuf.Timestamp updated_at = 5;
+}
+
+message GetStockProductByIdRequest{
+    int64 productID = 1;
+    int64 stockID = 2;
+}
